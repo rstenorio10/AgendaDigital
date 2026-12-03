@@ -1,7 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const formAgenda = document.getElementById('formAgenda');
+    const inputNome = document.getElementById('nome');
+    const selectServico = document.getElementById('servico');
     const inputData = document.getElementById('data');
     const selectHorario = document.getElementById('horario');
-    const btnWhatsAppAgenda = document.getElementById('btnWhatsAppAgenda');
+    const mensagemAgendamento = document.getElementById('mensagemAgendamento');
     const listaRegistros = document.getElementById('listaRegistros');
 
     // Elementos da Área do ADM
@@ -17,8 +20,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Horários base das 09:00 às 20:00 (de hora em hora)
     const horariosBase = [
-        "09:00", "10:00", "11:00", "12:00", 
-        "13:00", "14:00", "15:00", "16:00", 
+        "09:00", "10:00", "11:00", "12:00",
+        "13:00", "14:00", "15:00", "16:00",
         "17:00", "18:00", "19:00", "20:00"
     ];
 
@@ -32,6 +35,15 @@ document.addEventListener('DOMContentLoaded', function () {
         const agendamentos = obterAgendamentos();
         agendamentos.push(novoAgendamento);
         localStorage.setItem('studio_gobetti_agendamentos', JSON.stringify(agendamentos));
+    }
+
+    // Exibe mensagem de status no formulário da agenda
+    function exibirMensagem(texto, tipo = 'sucesso') {
+        mensagemAgendamento.textContent = texto;
+        mensagemAgendamento.classList.remove('oculto', 'erro');
+        if (tipo === 'erro') {
+            mensagemAgendamento.classList.add('erro');
+        }
     }
 
     // Renderiza a lista de agendamentos no painel do ADM
@@ -119,33 +131,43 @@ document.addEventListener('DOMContentLoaded', function () {
     // Evento disparado quando o usuário muda a data
     inputData.addEventListener('change', atualizarHorariosDisponiveis);
 
-    // Ação do Botão de WhatsApp (Salva, registra e abre o WhatsApp)
-    btnWhatsAppAgenda.addEventListener('click', function () {
-        const nome = document.getElementById('nome').value;
-        const servico = document.getElementById('servico').value;
+    // Confirma o agendamento diretamente na agenda
+    formAgenda.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nome = inputNome.value.trim();
+        const servico = selectServico.value;
         const data = inputData.value;
         const horario = selectHorario.value;
 
         if (!nome || !servico || !data || !horario) {
-            alert('Por favor, preencha todos os campos antes de confirmar pelo WhatsApp!');
+            exibirMensagem('Por favor, preencha todos os campos para agendar.', 'erro');
             return;
         }
 
-        // Salva o agendamento
+        const horariosOcupados = obterAgendamentos()
+            .filter(item => item.data === data)
+            .map(item => item.horario);
+
+        if (horariosOcupados.includes(horario)) {
+            exibirMensagem('Este horário já foi reservado para a data escolhida.', 'erro');
+            atualizarHorariosDisponiveis();
+            return;
+        }
+
+        // Salva o agendamento na agenda
         salvarAgendamento({ nome, servico, data, horario });
 
-        // Formata a data para DD/MM/AAAA
+        // Atualiza o painel do ADM caso esteja aberto
+        if (!conteudoAdm.classList.contains('oculto')) {
+            renderizarRegistros();
+        }
+
         const dataFormatada = data.split('-').reverse().join('/');
+        exibirMensagem(`Agendamento confirmado para ${nome} em ${dataFormatada} às ${horario} (${servico}).`, 'sucesso');
 
-        // Número do WhatsApp do salão
-        const telefoneSalao = "5511987488840"; 
-
-        const mensagem = `Olá, gostaria de confirmar meu agendamento no Studio Gobetti:%0A*Nome:* ${nome}%0A*Serviço:* ${servico}%0A*Data:* ${dataFormatada}%0A*Horário:* ${horario}`;
-        
-        window.open(`https://api.whatsapp.com/send?phone=${telefoneSalao}&text=${mensagem}`, '_blank');
-        
-        // Limpa o formulário e atualiza os horários disponíveis
-        document.getElementById('formAgenda').reset();
+        // Limpa o formulário e reseta o select de horários
+        formAgenda.reset();
         selectHorario.innerHTML = '<option value="" disabled selected>Selecione uma data primeiro</option>';
     });
 });
