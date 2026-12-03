@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salão sua marca | Nail Designer</title>
+    <title>Studio Gobetti | Nail Designer</title>
     <!-- Importando fontes do Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
     <!-- Importando FontAwesome para os ícones -->
@@ -36,35 +36,39 @@
                 <a href="https://facebook.com" target="_blank" class="social-icon facebook" aria-label="Facebook">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
-                <a href="https://whatsapp.com" target="_blank" class="btn-whatsapp" aria-label="WhatsApp">
-                    <i class="fa-brands fa-whatsapp"></i> Agendar
-                </a>
+                
             </div>
         </nav>
     </header>
 
-    <!-- Conteúdo Principal Dividido em Duas Seções -->
+    <!-- Conteúdo Principal -->
     <main class="conteudo-principal" id="inicio">
-        <!-- Lado Esquerdo: Chamada + História + Informações (Endereço e Pagamentos) -->
+        <!-- Lado Esquerdo no Desktop / Reordenado no Celular -->
         <section class="hero-chamada">
-            <span class="badge-destaque"><i class="fa-solid fa-sparkles"></i> Excelência em Nail Design</span>
-            <h1>Transforme suas unhas com elegância e sofisticação</h1>
-            <p>Valorize sua beleza e autoestima com nossos serviços exclusivos. Cuidado especializado, técnicas modernas e um atendimento pensado exclusivamente para você.</p>
+            <div class="chamada-intro">
+                <span class="badge-destaque"><i class="fa-solid fa-sparkles"></i> Excelência em Nail Design</span>
+                <h1>Transforme suas unhas com elegância e sofisticação</h1>
+                <p>Valorize sua beleza e autoestima com nossos serviços exclusivos. Cuidado especializado, técnicas modernas e um atendimento pensado exclusivamente para você.</p>
+            </div>
             
-            <div class="historia-proprietaria">
+            <div class="historia-proprietaria" id="nossa-historia">
                 <div class="historia-card">
                     <div class="historia-icone">
                         <i class="fa-solid fa-heart"></i>
                     </div>
                     <div class="historia-texto">
                         <h3>Nossa História</h3>
-                        <p>O <strong>Studio SUA MARCA</strong> nasceu da paixão profunda por transformar o cuidado com as unhas em um verdadeiro momento de autocuidado e elevação da autoestima. Cada detalhe foi idealizado para proporcionar um ambiente acolhedor, onde técnica impecável, amor pela profissão e exclusividade se unem para realçar a sua melhor versão.</p>
+                        <p>O <strong>Studio Sua marcar</strong> nasceu da paixão profunda por transformar o cuidado com as unhas em um verdadeiro momento de autocuidado e elevação da autoestima. Cada detalhe foi idealizado para proporcionar um ambiente acolhedor, onde técnica impecável, amor pela profissão e exclusividade se unem para realçar a sua melhor versão.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Nova Div: Endereço e Formas de Pagamento -->
-            <div class="info-estudio">
+            <!-- Contatos, Endereço e Formas de Pagamento -->
+            <div class="info-estudio" id="contatos-endereco">
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span><strong>Contato:</strong> (11) 98748-8840</span>
+                </div>
                 <div class="info-item">
                     <i class="fa-solid fa-location-dot"></i>
                     <span><strong>Endereço:</strong> Rua Exemplo, 123 - Sala 45 - Centro</span>
@@ -76,11 +80,11 @@
             </div>
         </section>
 
-        <!-- Lado Direito: Agenda / Seleção de Serviços e Área do ADM -->
+        <!-- Lado Direito no Desktop / Acima da História no Celular -->
         <section class="hero-agenda" id="agenda">
             <div class="agenda-card">
                 <h2><i class="fa-regular fa-calendar-days"></i> Reserve seu Horário</h2>
-                <p class="agenda-sub">Preencha os dados abaixo e confirme direto pelo WhatsApp:</p>
+                <p class="agenda-sub">Preencha os dados abaixo para registrar seu horário na agenda:</p>
                 
                 <form class="form-agenda" id="formAgenda">
                     <!-- Seu Nome Completo -->
@@ -116,10 +120,12 @@
                         </select>
                     </div>
 
-                    <!-- Botão de WhatsApp com cor armonizada combinando com a página -->
-                    <button type="button" id="btnWhatsAppAgenda" class="btn-whatsapp-agenda">
-                         Confirmar Agendamento via WhatsApp
+                    <!-- Botão de Confirmação na Agenda -->
+                    <button type="submit" id="btnConfirmarAgenda" class="btn-confirmar-agenda">
+                        <i class="fa-regular fa-calendar-check"></i> Confirmar Agendamento
                     </button>
+
+                    <div id="mensagemAgendamento" class="mensagem-agendamento oculto" role="status" aria-live="polite"></div>
                 </form>
 
                 <!-- Área Restrita do Administrador -->
